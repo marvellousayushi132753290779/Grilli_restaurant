@@ -2,7 +2,9 @@ const fs = require('fs');
 const path = require('path');
 const bcrypt = require('bcryptjs');
 
-const DATA_DIR = path.join(__dirname, '..', 'data');
+// Support serverless environments (Vercel, AWS Lambda) where root directory is read-only
+const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const DATA_DIR = isServerless ? path.join('/tmp', 'grilli_data') : path.join(__dirname, '..', 'data');
 const DB_FILE = path.join(DATA_DIR, 'grilli_db.json');
 
 // Initial seed menu
@@ -125,8 +127,22 @@ class Database {
   }
 
   init() {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
+    try {
+      if (!fs.existsSync(DATA_DIR)) {
+        fs.mkdirSync(DATA_DIR, { recursive: true });
+      }
+    } catch (e) {
+      console.warn("Could not create DATA_DIR:", e.message);
+    }
+
+    // In serverless mode (Vercel), copy existing database file from repo if present
+    const repoDbFile = path.join(__dirname, '..', 'data', 'grilli_db.json');
+    if (isServerless && !fs.existsSync(DB_FILE) && fs.existsSync(repoDbFile)) {
+      try {
+        fs.copyFileSync(repoDbFile, DB_FILE);
+      } catch (err) {
+        console.warn("Could not copy seed DB file to /tmp, will initialize freshly:", err.message);
+      }
     }
 
     if (!fs.existsSync(DB_FILE)) {

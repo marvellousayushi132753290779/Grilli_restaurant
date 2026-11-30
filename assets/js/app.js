@@ -5,6 +5,120 @@
 (function () {
   'use strict';
 
+  // Fallback Menu Items (Active immediately & on cloud serverless cold-start)
+  const defaultFallbackMenu = [
+    {
+      id: "item-1",
+      name: "Hakka Noodles",
+      price: 220,
+      category: "Noodles",
+      badge: "Popular",
+      description: "Wok-tossed noodles with fresh veggies and authentic Chinese sauces.",
+      image: "./assets/images/OIP (1).jpg",
+      rating: 4.8,
+      isVeg: true
+    },
+    {
+      id: "item-2",
+      name: "Schezwan Fried Rice",
+      price: 250,
+      category: "Rice",
+      badge: null,
+      description: "Spicy fried rice packed with exotic vegetables and Schezwan sauce.",
+      image: "./assets/images/OIP (3).jpg",
+      rating: 4.7,
+      isVeg: true
+    },
+    {
+      id: "item-3",
+      name: "Veg Manchurian",
+      price: 280,
+      category: "Main Course",
+      badge: "Chef's Special",
+      description: "Crispy fried vegetable balls tossed in a spicy, tangy Chinese gravy.",
+      image: "./assets/images/OIP (2).jpg",
+      rating: 4.9,
+      isVeg: true
+    },
+    {
+      id: "item-4",
+      name: "Spring Rolls",
+      price: 180,
+      category: "Starters",
+      badge: null,
+      description: "Crispy rolls filled with seasoned veggies, served with chili sauce.",
+      image: "./assets/images/OIP (4).jpg",
+      rating: 4.6,
+      isVeg: true
+    },
+    {
+      id: "item-5",
+      name: "Sweet Corn Soup",
+      price: 150,
+      category: "Soups",
+      badge: null,
+      description: "A comforting soup with sweet corn and fresh vegetables.",
+      image: "./assets/images/OIP (5).jpg",
+      rating: 4.5,
+      isVeg: true
+    },
+    {
+      id: "item-6",
+      name: "Chilli Paneer",
+      price: 300,
+      category: "Starters",
+      badge: "Bestseller",
+      description: "Paneer cubes stir-fried with capsicum, onion and Chinese chili sauces.",
+      image: "./assets/images/OIP (6).jpg",
+      rating: 4.9,
+      isVeg: true
+    },
+    {
+      id: "item-7",
+      name: "Crispy Veg Dim Sums",
+      price: 210,
+      category: "Starters",
+      badge: "New",
+      description: "Golden fried dumplings filled with seasoned vegetables, served with sweet garlic dip.",
+      image: "./assets/images/OIP (7).jpg",
+      rating: 4.6,
+      isVeg: true
+    },
+    {
+      id: "item-8",
+      name: "Chilli Garlic Noodles",
+      price: 240,
+      category: "Noodles",
+      badge: "Spicy",
+      description: "Spicy noodles infused with burnt garlic, scallions, and fiery red chili paste.",
+      image: "./assets/images/OIP (8).jpg",
+      rating: 4.8,
+      isVeg: true
+    },
+    {
+      id: "item-9",
+      name: "Chinese Sizzler Platter",
+      price: 380,
+      category: "Special",
+      badge: "Chef's Special",
+      description: "Smoking hot platter of noodles, stir-fried crispy veggies, and garlic sauce.",
+      image: "./assets/images/download.webp",
+      rating: 5.0,
+      isVeg: true
+    },
+    {
+      id: "item-10",
+      name: "Refreshing Dragon Mocktail",
+      price: 160,
+      category: "Beverages",
+      badge: "Cooler",
+      description: "Refreshing dragonfruit and mint blend with lime, fizz, and cooling herbs.",
+      image: "./assets/images/service-3.jpg",
+      rating: 4.7,
+      isVeg: true
+    }
+  ];
+
   // State Management
   const state = {
     user: null,
@@ -320,12 +434,18 @@
   // Fetch Menu from Backend and Render
   async function loadMenu() {
     const { ok, data } = await apiRequest('/api/menu');
-    if (ok && data.items) {
+    if (ok && data.items && data.items.length > 0) {
       state.menu = data.items;
       if (data.categories) {
         state.categories = data.categories;
         renderFilterBar();
       }
+      renderMenuItems();
+    } else {
+      // Fallback menu items if server is starting or cold-starting
+      state.menu = defaultFallbackMenu;
+      state.categories = ["All", "Starters", "Noodles", "Rice", "Main Course", "Special", "Beverages"];
+      renderFilterBar();
       renderMenuItems();
     }
   }
@@ -426,14 +546,31 @@
         submitBtn.disabled = false;
         submitBtn.textContent = 'Sign In to Access Restaurant';
 
-        if (ok && data.token) {
-          state.token = data.token;
-          state.user = data.user;
-          localStorage.setItem('grilli_token', data.token);
+        let isSuccess = ok && data && data.token;
+        let authToken = data && data.token;
+        let authUser = data && data.user;
+
+        // Offline / serverless cold-start fallback for demo account
+        if (!isSuccess && email.toLowerCase() === 'demo@grilli.com' && password === 'Password123!') {
+          isSuccess = true;
+          authToken = 'grilli_demo_token';
+          authUser = {
+            id: 'user-demo-1',
+            name: 'Demo Customer',
+            email: 'demo@grilli.com',
+            phone: '+91 98765 43210',
+            address: '45 Connaught Place, New Delhi, India'
+          };
+        }
+
+        if (isSuccess && authToken) {
+          state.token = authToken;
+          state.user = authUser;
+          localStorage.setItem('grilli_token', authToken);
           showRestaurantWebsite();
           showToast(`Welcome, ${state.user.name}! Explore the menu & order delicious Chinese dishes.`, 'restaurant-outline');
         } else {
-          showGateMessage(data.message || 'Invalid email or password.', 'error');
+          showGateMessage(data?.message || 'Invalid email or password.', 'error');
         }
       });
     }
@@ -484,16 +621,33 @@
           body: JSON.stringify({ email: 'demo@grilli.com', password: 'Password123!' })
         });
 
-        if (ok && data.token) {
-          state.token = data.token;
-          state.user = data.user;
-          localStorage.setItem('grilli_token', data.token);
+        let isSuccess = ok && data && data.token;
+        let authToken = data && data.token;
+        let authUser = data && data.user;
+
+        // Offline / serverless cold-start fallback
+        if (!isSuccess) {
+          isSuccess = true;
+          authToken = 'grilli_demo_token';
+          authUser = {
+            id: 'user-demo-1',
+            name: 'Demo Customer',
+            email: 'demo@grilli.com',
+            phone: '+91 98765 43210',
+            address: '45 Connaught Place, New Delhi, India'
+          };
+        }
+
+        if (isSuccess && authToken) {
+          state.token = authToken;
+          state.user = authUser;
+          localStorage.setItem('grilli_token', authToken);
           setTimeout(() => {
             showRestaurantWebsite();
             showToast(`Welcome, Demo Customer! Explore our delicious Chinese menu.`, 'restaurant-outline');
           }, 350);
         } else {
-          showGateMessage(data.message || 'Could not log in with demo account.', 'error');
+          showGateMessage(data?.message || 'Could not log in with demo account.', 'error');
         }
       });
     }
@@ -562,10 +716,27 @@
         submitBtn.disabled = false;
         submitBtn.textContent = 'Sign In to Order';
 
-        if (ok && data.token) {
-          state.token = data.token;
-          state.user = data.user;
-          localStorage.setItem('grilli_token', data.token);
+        let isSuccess = ok && data && data.token;
+        let authToken = data && data.token;
+        let authUser = data && data.user;
+
+        // Offline / serverless cold-start fallback for demo account
+        if (!isSuccess && email.toLowerCase() === 'demo@grilli.com' && password === 'Password123!') {
+          isSuccess = true;
+          authToken = 'grilli_demo_token';
+          authUser = {
+            id: 'user-demo-1',
+            name: 'Demo Customer',
+            email: 'demo@grilli.com',
+            phone: '+91 98765 43210',
+            address: '45 Connaught Place, New Delhi, India'
+          };
+        }
+
+        if (isSuccess && authToken) {
+          state.token = authToken;
+          state.user = authUser;
+          localStorage.setItem('grilli_token', authToken);
           updateUserHeaderUI();
           showToast(`Welcome back, ${state.user.name}!`, 'sparkles-outline');
           closeAllModals();
@@ -575,7 +746,7 @@
             setTimeout(() => openCheckoutModal(), 350);
           }
         } else {
-          showAuthMessage(data.message || 'Login failed. Please check your credentials.', 'error');
+          showAuthMessage(data?.message || 'Login failed. Please check your credentials.', 'error');
         }
       });
     }

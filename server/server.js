@@ -33,14 +33,21 @@ app.use((req, res, next) => {
 // Static files (serves index.html, assets/, favicon, etc.)
 app.use(express.static(path.join(__dirname, '..')));
 
-// API Routes
+// API Routes (mounted on both /api/* and /* for full Vercel rewrite compatibility)
 app.use('/api/auth', authRoutes);
+app.use('/auth', authRoutes);
+
 app.use('/api/menu', menuRoutes);
+app.use('/menu', menuRoutes);
+
 app.use('/api/orders', orderRoutes);
+app.use('/orders', orderRoutes);
+
 app.use('/api/reservations', reservationRoutes);
+app.use('/reservations', reservationRoutes);
 
 // Health check
-app.get('/api/health', (req, res) => {
+app.get(['/api/health', '/health'], (req, res) => {
   res.status(200).json({
     status: 'online',
     restaurant: 'Grilli Restaurant',

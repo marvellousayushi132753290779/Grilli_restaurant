@@ -166,11 +166,17 @@ async function sendOrderConfirmationEmail(order) {
     const htmlContent = generateOrderEmailHtml(order);
 
     // Save latest sent email copy to file so client can also inspect it
-    const emailPreviewDir = path.join(__dirname, '..', '..', 'data');
-    if (!fs.existsSync(emailPreviewDir)) {
-      fs.mkdirSync(emailPreviewDir, { recursive: true });
+    try {
+      const emailPreviewDir = process.env.VERCEL 
+        ? path.join('/tmp', 'grilli_data') 
+        : path.join(__dirname, '..', '..', 'data');
+      if (!fs.existsSync(emailPreviewDir)) {
+        fs.mkdirSync(emailPreviewDir, { recursive: true });
+      }
+      fs.writeFileSync(path.join(emailPreviewDir, 'latest_email.html'), htmlContent, 'utf-8');
+    } catch (e) {
+      console.warn("Could not write latest_email.html (read-only environment):", e.message);
     }
-    fs.writeFileSync(path.join(emailPreviewDir, 'latest_email.html'), htmlContent, 'utf-8');
 
     const mailOptions = {
       from: '"Grilli Chinese Restaurant" <orders@grilli.com>',
