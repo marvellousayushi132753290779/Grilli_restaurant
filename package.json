@@ -6,7 +6,11 @@
   "scripts": {
     "start": "node server/server.js",
     "dev": "node --watch server/server.js",
-    "build": "echo \"Build complete\""
+    "build": "echo \"Build complete\"",
+    "vite": "node ./bin/vite.js"
+  },
+  "bin": {
+    "vite": "./bin/vite.js"
   },
   "keywords": [],
   "author": "",
