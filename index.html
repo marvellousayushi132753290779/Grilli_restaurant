@@ -29,6 +29,7 @@
     - custom css link
   -->
   <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/order-system.css">
 
   <!-- 
     - preload images
@@ -49,6 +50,90 @@
     <div class="circle"></div>
     <p class="text">Grilli</p>
   </div>
+
+  <!-- 
+    - #FULLPAGE AUTH GATE (ENTRY LOGIN / REGISTER SCREEN)
+  -->
+  <div id="loginGateScreen" class="fullpage-auth-gate">
+    <div class="auth-gate-box">
+      <div class="auth-gate-header text-center">
+        <a href="#" class="auth-gate-logo">
+          <img src="./assets/images/logo.svg" width="180" height="55" alt="Grilli Restaurant">
+        </a>
+        <p class="auth-gate-subtitle label-2">Authentic Chinese Delights</p>
+        <h2 class="auth-gate-title headline-1">Welcome to Grilli</h2>
+        <p class="auth-gate-desc body-4">Please log in to your account to explore our exclusive menu, book tables, and order food.</p>
+      </div>
+
+      <div class="auth-gate-tabs">
+        <button type="button" class="gate-tab active" id="gateLoginTabBtn">Sign In</button>
+        <button type="button" class="gate-tab" id="gateRegisterTabBtn">Create Account</button>
+      </div>
+
+      <div class="auth-message-box" id="gateAuthMessage"></div>
+
+      <!-- Sign In Form -->
+      <form id="gateLoginForm" class="gate-auth-form">
+        <div class="auth-form-group">
+          <label class="auth-form-label" for="gateLoginEmail">Email Address</label>
+          <input type="email" id="gateLoginEmail" class="auth-input" placeholder="e.g. demo@grilli.com" required>
+        </div>
+
+        <div class="auth-form-group">
+          <label class="auth-form-label" for="gateLoginPassword">Password</label>
+          <input type="password" id="gateLoginPassword" class="auth-input" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="auth-btn-submit" style="margin-top: 15px;">
+          <span>Sign In to Access Restaurant</span>
+        </button>
+
+        <div class="demo-login-box" style="margin-top: 18px;">
+          <div class="demo-login-text">Want to test and explore instantly?</div>
+          <button type="button" class="demo-login-btn" id="gateDemoLoginBtn">
+            ⚡ 1-Click Demo Login (demo@grilli.com)
+          </button>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="gateRegisterForm" class="gate-auth-form" style="display: none;">
+        <div class="auth-form-group">
+          <label class="auth-form-label" for="gateRegName">Full Name</label>
+          <input type="text" id="gateRegName" class="auth-input" placeholder="e.g. Ayushi Kumari" required>
+        </div>
+
+        <div class="auth-form-group">
+          <label class="auth-form-label" for="gateRegEmail">Email Address</label>
+          <input type="email" id="gateRegEmail" class="auth-input" placeholder="e.g. name@example.com" required>
+        </div>
+
+        <div class="auth-form-group">
+          <label class="auth-form-label" for="gateRegPhone">Phone Number</label>
+          <input type="tel" id="gateRegPhone" class="auth-input" placeholder="e.g. +91 98765 43210" required>
+        </div>
+
+        <div class="auth-form-group">
+          <label class="auth-form-label" for="gateRegAddress">Delivery Address</label>
+          <input type="text" id="gateRegAddress" class="auth-input" placeholder="Flat, Street, City" required>
+        </div>
+
+        <div class="auth-form-group">
+          <label class="auth-form-label" for="gateRegPassword">Password (min 6 characters)</label>
+          <input type="password" id="gateRegPassword" class="auth-input" placeholder="Create strong password" minlength="6" required>
+        </div>
+
+        <button type="submit" class="auth-btn-submit" style="margin-top: 15px;">
+          <span>Create Account & Enter</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 
+    - #MAIN RESTAURANT APPLICATION (VISIBLE AFTER LOGIN)
+  -->
+  <div id="restaurantApp" style="display: none;">
 
 
 
@@ -146,6 +231,14 @@
           </li>
 
           <li class="navbar-item">
+            <a href="#menu" class="navbar-link hover-underline">
+              <div class="separator"></div>
+
+              <span class="span">Order Online</span>
+            </a>
+          </li>
+
+          <li class="navbar-item">
             <a href="#about" class="navbar-link hover-underline">
               <div class="separator"></div>
 
@@ -194,11 +287,21 @@
 
       </nav>
 
-      <a href="#" class="btn btn-secondary">
-        <span class="text text-1">Reserve A Table</span>
+      <div class="nav-action-btns">
+        <a href="#reservation" class="btn btn-secondary">
+          <span class="text text-1">Reserve Table</span>
+          <span class="text text-2" aria-hidden="true">Reserve Table</span>
+        </a>
 
-        <span class="text text-2" aria-hidden="true">Reserve A Table</span>
-      </a>
+        <!-- Shopping Cart Button -->
+        <button class="cart-btn" id="cartBtn" title="View Cart / Orders" aria-label="Shopping Cart">
+          <ion-icon name="cart-outline"></ion-icon>
+          <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+        </button>
+
+        <!-- User Authentication Widget -->
+        <div id="userAuthContainer"></div>
+      </div>
 
       <button class="nav-open-btn" aria-label="open menu" data-nav-toggler>
         <span class="line line-1"></span>
@@ -542,7 +645,10 @@
 
           <h2 class="headline-1 section-title text-center">Delicious Chinese Menu</h2>
 
-          <ul class="grid-list">
+          <!-- Category Filter Bar -->
+          <div class="menu-filter-bar" id="menuFilterBar"></div>
+
+          <ul class="grid-list" id="menuGridList">
 
 
             <!-- Paneer Butter Masala-->
@@ -774,7 +880,7 @@
         - #RESERVATION
       -->
 
-      <section class="reservation">
+      <section class="reservation" id="reservation">
         <div class="container">
 
           <div class="form reservation-form bg-black-10">
@@ -1209,9 +1315,504 @@
 
 
   <!-- 
+    - #MODAL OVERLAY
+  -->
+  <div class="modal-overlay" id="modalOverlay"></div>
+
+  <!-- 
+    - #CART SLIDE DRAWER
+  -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3 class="drawer-title">Your Food Basket</h3>
+      <button class="drawer-close-btn" id="cartDrawerClose" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="cart-items-list" id="cartItemsList"></div>
+
+    <div class="drawer-footer">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">Rs. 0.00</span>
+      </div>
+
+      <div class="cart-summary-row">
+        <span>Delivery Fee (Free over Rs. 500)</span>
+        <span id="cartDelivery">Rs. 0.00</span>
+      </div>
+
+      <div class="cart-summary-row">
+        <span>GST & Restaurant Charges (5%)</span>
+        <span id="cartTax">Rs. 0.00</span>
+      </div>
+
+      <div class="cart-summary-row total">
+        <span>Grand Total</span>
+        <span class="price" id="cartGrandTotal">Rs. 0.00</span>
+      </div>
+
+      <button class="checkout-btn" id="cartCheckoutBtn">
+        <ion-icon name="bag-check-outline"></ion-icon>
+        <span>Proceed to Checkout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- 
+    - #AUTH MODAL (LOGIN / REGISTER)
+  -->
+  <div class="custom-modal" id="authModal">
+    <div class="modal-header">
+      <h3 class="modal-title">Customer Login</h3>
+      <button class="modal-close-btn" id="authModalClose">&times;</button>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTabBtn">Sign In</button>
+      <button class="auth-tab" id="registerTabBtn">Create Account</button>
+    </div>
+
+    <div class="auth-message-box" id="authMessage"></div>
+
+    <!-- Login Form -->
+    <form id="loginForm">
+      <div class="auth-form-group">
+        <label class="auth-form-label" for="loginEmail">Email Address</label>
+        <input type="email" id="loginEmail" class="auth-input" placeholder="name@example.com" required>
+      </div>
+
+      <div class="auth-form-group">
+        <label class="auth-form-label" for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" class="auth-input" placeholder="Enter your password" required>
+      </div>
+
+      <button type="submit" class="auth-btn-submit">Sign In to Order</button>
+      <button type="button" class="cancel-modal-btn" onclick="window.grilliApp.closeAll();" style="width: 100%; margin-top: 10px;">Cancel & Close</button>
+
+      <div class="demo-login-box">
+        <div class="demo-login-text">Want to test quickly?</div>
+        <button type="button" class="demo-login-btn" id="demoLoginBtn">⚡ Fill Demo Account (demo@grilli.com)</button>
+      </div>
+    </form>
+
+    <!-- Register Form -->
+    <form id="registerForm" style="display: none;">
+      <div class="auth-form-group">
+        <label class="auth-form-label" for="regName">Full Name</label>
+        <input type="text" id="regName" class="auth-input" placeholder="e.g. Ayushi Kumari" required>
+      </div>
+
+      <div class="auth-form-group">
+        <label class="auth-form-label" for="regEmail">Email Address</label>
+        <input type="email" id="regEmail" class="auth-input" placeholder="name@example.com" required>
+      </div>
+
+      <div class="auth-form-group">
+        <label class="auth-form-label" for="regPhone">Phone Number</label>
+        <input type="tel" id="regPhone" class="auth-input" placeholder="+91 98765 43210" required>
+      </div>
+
+      <div class="auth-form-group">
+        <label class="auth-form-label" for="regAddress">Delivery Address</label>
+        <input type="text" id="regAddress" class="auth-input" placeholder="Flat / House No, Street, City" required>
+      </div>
+
+      <div class="auth-form-group">
+        <label class="auth-form-label" for="regPassword">Password (min 6 characters)</label>
+        <input type="password" id="regPassword" class="auth-input" placeholder="Create a strong password" minlength="6" required>
+      </div>
+
+      <button type="submit" class="auth-btn-submit">Create Account & Continue</button>
+      <button type="button" class="cancel-modal-btn" onclick="window.grilliApp.closeAll();" style="width: 100%; margin-top: 10px;">Cancel & Close</button>
+    </form>
+  </div>
+
+  <!-- 
+    - #CHECKOUT MODAL
+  -->
+  <div class="custom-modal" id="checkoutModal">
+    <div class="modal-header">
+      <h3 class="modal-title">Checkout & Delivery</h3>
+      <button class="modal-close-btn" id="checkoutModalClose">&times;</button>
+    </div>
+
+    <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(228, 197, 144, 0.2); border-radius: 6px; padding: 14px; margin-bottom: 20px;">
+      <div style="font-size: 13px; font-weight: 700; color: var(--gold-crayola, #e4c590); text-transform: uppercase; margin-bottom: 8px;">Order Summary</div>
+      <div id="checkoutItemsPreview" style="max-height: 120px; overflow-y: auto; margin-bottom: 10px;"></div>
+      
+      <div style="display: flex; justify-content: space-between; font-size: 13px; color: #9ca3af; margin-bottom: 4px;">
+        <span>Subtotal:</span>
+        <span id="checkoutSubtotal">Rs. 0.00</span>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; font-size: 13px; color: #9ca3af; margin-bottom: 4px;">
+        <span>Delivery Fee:</span>
+        <span id="checkoutDelivery">Rs. 0.00</span>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; font-size: 13px; color: #9ca3af; margin-bottom: 6px;">
+        <span>GST (5%):</span>
+        <span id="checkoutTax">Rs. 0.00</span>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; color: #ffffff; border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 8px;">
+        <span>Payable Total:</span>
+        <span id="checkoutGrandTotal" style="color: var(--gold-crayola, #e4c590);">Rs. 0.00</span>
+      </div>
+    </div>
+
+    <form id="checkoutForm">
+      <div class="auth-form-group">
+        <label class="auth-form-label" for="checkoutAddress">Delivery Address</label>
+        <textarea id="checkoutAddress" class="auth-input" rows="2" placeholder="Full delivery address with landmark" required></textarea>
+      </div>
+
+      <div class="auth-form-group">
+        <label class="auth-form-label" for="checkoutPhone">Contact Phone Number</label>
+        <input type="tel" id="checkoutPhone" class="auth-input" placeholder="+91 98765 43210" required>
+      </div>
+
+      <div class="auth-form-group">
+        <label class="auth-form-label">Select Payment Method</label>
+        
+        <div class="payment-methods-grid">
+          <!-- Option 1: Cash on Delivery -->
+          <label class="payment-card active" data-payment="Cash on Delivery">
+            <input type="radio" name="paymentMethod" value="Cash on Delivery" class="payment-radio" checked>
+            <div class="payment-radio-custom"></div>
+            <div class="payment-icon-box">
+              <ion-icon name="cash-outline"></ion-icon>
+            </div>
+            <div class="payment-details">
+              <div class="payment-title-row">
+                <span class="payment-title">Cash on Delivery</span>
+                <span class="payment-badge green">Zero Extra Fee</span>
+              </div>
+              <span class="payment-subtitle">Pay with cash or UPI at your doorstep when food arrives</span>
+            </div>
+          </label>
+
+          <!-- Option 2: UPI / QR Code -->
+          <label class="payment-card" data-payment="UPI / QR Code">
+            <input type="radio" name="paymentMethod" value="UPI / QR Code" class="payment-radio">
+            <div class="payment-radio-custom"></div>
+            <div class="payment-icon-box">
+              <ion-icon name="qr-code-outline"></ion-icon>
+            </div>
+            <div class="payment-details">
+              <div class="payment-title-row">
+                <span class="payment-title">UPI / QR Code</span>
+                <span class="payment-badge">Fast & Easy</span>
+              </div>
+              <span class="payment-subtitle">Pay via Google Pay, PhonePe, Paytm, or BHIM UPI</span>
+            </div>
+          </label>
+
+          <!-- Option 3: Credit / Debit Card -->
+          <label class="payment-card" data-payment="Credit / Debit Card">
+            <input type="radio" name="paymentMethod" value="Credit / Debit Card" class="payment-radio">
+            <div class="payment-radio-custom"></div>
+            <div class="payment-icon-box">
+              <ion-icon name="card-outline"></ion-icon>
+            </div>
+            <div class="payment-details">
+              <div class="payment-title-row">
+                <span class="payment-title">Credit / Debit Card</span>
+              </div>
+              <span class="payment-subtitle">Visa, Mastercard, RuPay cards accepted</span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Dynamic Context Box based on selection -->
+        <div class="payment-extra-info active" id="codInfoBox">
+          <ion-icon name="information-circle-outline" style="color: var(--gold-crayola, #e4c590); vertical-align: middle;"></ion-icon>
+          <span> Cash on Delivery selected. Please keep exact cash ready or scan the delivery partner's QR code upon delivery.</span>
+        </div>
+
+        <div class="payment-extra-info" id="upiInfoBox">
+          <div style="font-weight: 700; color: var(--gold-crayola, #e4c590); margin-bottom: 6px;">1. Select UPI App:</div>
+          <div class="upi-app-grid">
+            <button type="button" class="upi-app-btn selected" data-app="Google Pay" data-suffix="@okaxis">
+              <ion-icon name="logo-google" style="color: #4285F4;"></ion-icon>
+              <span>Google Pay</span>
+            </button>
+            <button type="button" class="upi-app-btn" data-app="PhonePe" data-suffix="@ybl">
+              <ion-icon name="phone-portrait-outline" style="color: #a855f7;"></ion-icon>
+              <span>PhonePe</span>
+            </button>
+            <button type="button" class="upi-app-btn" data-app="Paytm" data-suffix="@paytm">
+              <ion-icon name="wallet-outline" style="color: #00BAF2;"></ion-icon>
+              <span>Paytm UPI</span>
+            </button>
+            <button type="button" class="upi-app-btn" data-app="BHIM / Any UPI" data-suffix="@upi">
+              <ion-icon name="flash-outline" style="color: #f59e0b;"></ion-icon>
+              <span>BHIM / Other</span>
+            </button>
+          </div>
+
+          <div style="font-weight: 700; color: var(--gold-crayola, #e4c590); margin-top: 10px; margin-bottom: 4px;">2. Enter & Verify UPI ID:</div>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="upiIdInput" class="auth-input" placeholder="e.g. 9876543210@okaxis" style="padding: 10px 12px; font-size: 13px; flex: 1;">
+            <button type="button" class="verify-action-btn" id="verifyUpiBtn">
+              <ion-icon name="shield-checkmark-outline"></ion-icon>
+              <span>Verify</span>
+            </button>
+          </div>
+
+          <!-- Status badge for UPI -->
+          <div class="verification-status-box" id="upiStatusBox"></div>
+        </div>
+
+        <div class="payment-extra-info" id="cardInfoBox">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <span style="font-weight: 700; color: var(--gold-crayola, #e4c590);">Enter Card Details:</span>
+            <span class="card-brand-pill" id="cardBrandPill" style="display: none;">VISA</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <input type="text" id="cardNumberInput" class="auth-input" placeholder="Card Number (4XXX XXXX XXXX XXXX)" maxlength="19" style="padding: 10px 12px; font-size: 13px;">
+            <div style="display: flex; gap: 8px;">
+              <input type="text" id="cardExpiryInput" class="auth-input" placeholder="MM/YY" maxlength="5" style="padding: 10px 12px; font-size: 13px; width: 50%;">
+              <input type="password" id="cardCvvInput" class="auth-input" placeholder="CVV (3-digit)" maxlength="4" style="padding: 10px 12px; font-size: 13px; width: 50%;">
+            </div>
+            <button type="button" class="verify-action-btn" id="verifyCardBtn" style="width: 100%; justify-content: center;">
+              <ion-icon name="shield-checkmark-outline"></ion-icon>
+              <span>Verify Card</span>
+            </button>
+          </div>
+
+          <!-- Status badge for Card -->
+          <div class="verification-status-box" id="cardStatusBox"></div>
+        </div>
+      </div>
+
+      <div class="auth-form-group">
+        <label class="auth-form-label" for="checkoutInstructions">Cooking / Delivery Instructions (Optional)</label>
+        <input type="text" id="checkoutInstructions" class="auth-input" placeholder="e.g. Make it extra spicy, don't ring the bell">
+      </div>
+
+      <div style="display: flex; gap: 12px; margin-top: 20px;">
+        <button type="button" class="cancel-modal-btn" id="cancelCheckoutBtn">Cancel</button>
+        <button type="submit" class="auth-btn-submit" style="margin-top: 0; flex: 2;">Confirm & Place Order</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 
+    - #ORDER CONFIRMATION & LIVE TRACKING MODAL
+  -->
+  <div class="custom-modal" id="orderSuccessModal">
+    <div class="modal-header" style="margin-bottom: 16px;">
+      <h3 class="modal-title" style="margin-bottom: 0;">Live Order Tracking</h3>
+      <button class="modal-close-btn" id="orderSuccessClose">&times;</button>
+    </div>
+
+    <div style="text-align: center; margin-bottom: 16px;">
+      <div style="font-size: 13px; color: #9ca3af;">
+        Order Reference: <strong id="confirmedOrderId" style="color: var(--gold-crayola, #e4c590);">ORD-0000</strong>
+      </div>
+    </div>
+
+    <!-- Email Dispatched & Voice Call Banner -->
+    <div style="background: rgba(34, 197, 94, 0.1); border: 1.5px solid rgba(34, 197, 94, 0.4); border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+      <div>
+        <div style="font-size: 13px; font-weight: 700; color: #86efac; display: flex; align-items: center; gap: 6px;">
+          <ion-icon name="mail-unread-outline" style="font-size: 18px;"></ion-icon>
+          <span>Confirmation Email Sent to: <strong id="emailRecipientText" style="color: #ffffff;">user@email.com</strong></span>
+        </div>
+        <div style="font-size: 11px; color: #d1d5db; margin-top: 3px;">
+          📞 Automated verification call connecting in 3 seconds...
+        </div>
+      </div>
+      <div style="display: flex; gap: 6px;">
+        <button type="button" class="stage-btn" id="viewEmailBtn" style="background: rgba(228, 197, 144, 0.2); color: var(--gold-crayola, #e4c590);">
+          <ion-icon name="document-text-outline" style="vertical-align: middle;"></ion-icon>
+          <span>View Email Receipt</span>
+        </button>
+        <button type="button" class="stage-btn" id="triggerCallBtn" style="background: #22c55e; color: #0c0f12;">
+          <ion-icon name="call" style="vertical-align: middle;"></ion-icon>
+          <span>Connect Call Now</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Map & Rider Tracking Card -->
+    <div class="live-tracking-card">
+      <div class="map-container" id="mapContainer">
+        <div class="map-bg-grid"></div>
+
+        <!-- Live Status Pill -->
+        <div class="live-status-pill">
+          <div class="status-dot-pulse"></div>
+          <span id="trackerLiveStatusText">On The Way (Rider Out for Delivery)</span>
+        </div>
+
+        <!-- Distance & ETA badge -->
+        <div class="map-eta-badge" id="trackerEtaBadge">
+          <ion-icon name="time-outline" style="vertical-align: middle; margin-right: 4px;"></ion-icon>
+          <span id="trackerEtaText">1.8 km away • Arriving in ~18 mins</span>
+        </div>
+
+        <!-- Animated Route SVG -->
+        <svg class="map-svg-roads" viewBox="0 0 400 220" preserveAspectRatio="none">
+          <path d="M 50 140 Q 150 70 200 120 T 350 80" class="map-route-line" id="mapRoutePath"></path>
+        </svg>
+
+        <!-- Restaurant Marker -->
+        <div class="map-marker" style="top: 140px; left: 50px;">
+          <div class="marker-pin restaurant">
+            <ion-icon name="restaurant"></ion-icon>
+          </div>
+          <span class="marker-label">Grilli Kitchen</span>
+        </div>
+
+        <!-- Rider Marker (Live Moving along path) -->
+        <div class="map-marker" id="riderMapMarker" style="top: 110px; left: 200px;">
+          <div class="marker-pin rider">
+            <ion-icon name="bicycle"></ion-icon>
+          </div>
+          <span class="marker-label">Rahul (Rider)</span>
+        </div>
+
+        <!-- Customer Home Marker -->
+        <div class="map-marker" style="top: 80px; left: 350px;">
+          <div class="marker-pin home">
+            <ion-icon name="home"></ion-icon>
+          </div>
+          <span class="marker-label" id="trackerCustomerLabel">Your Location</span>
+        </div>
+      </div>
+
+      <!-- Delivery Partner Card -->
+      <div class="rider-info-card">
+        <div class="rider-left">
+          <div class="rider-avatar">
+            <ion-icon name="person"></ion-icon>
+          </div>
+          <div>
+            <div class="rider-name" id="riderNameText">Rahul Sharma (Delivery Partner)</div>
+            <div class="rider-vehicle" id="riderVehicleText">🛵 Hero Splendor • DL 01 AB 4022 • ★ 4.9</div>
+          </div>
+        </div>
+        <a href="tel:+919876543210" class="rider-call-btn" id="riderCallBtn">
+          <ion-icon name="call-outline"></ion-icon>
+          <span>Call Rider</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Live Order Tracking Steps -->
+    <div class="tracker-timeline" id="trackerTimelineSteps">
+      <div class="tracker-step completed" id="stepPlaced">
+        <div class="tracker-circle"><ion-icon name="checkmark-outline"></ion-icon></div>
+        <div class="tracker-label">Placed</div>
+      </div>
+      <div class="tracker-step active" id="stepKitchen">
+        <div class="tracker-circle"><ion-icon name="flame-outline"></ion-icon></div>
+        <div class="tracker-label">Kitchen</div>
+      </div>
+      <div class="tracker-step" id="stepOnWay">
+        <div class="tracker-circle"><ion-icon name="bicycle-outline"></ion-icon></div>
+        <div class="tracker-label">On The Way</div>
+      </div>
+      <div class="tracker-step" id="stepDelivered">
+        <div class="tracker-circle"><ion-icon name="home-outline"></ion-icon></div>
+        <div class="tracker-label">Delivered</div>
+      </div>
+    </div>
+
+    <div style="background: rgba(255, 255, 255, 0.04); border-radius: 6px; padding: 14px; margin-bottom: 20px;">
+      <div style="font-size: 13px; font-weight: 700; color: var(--gold-crayola, #e4c590); text-transform: uppercase; margin-bottom: 8px;">Order Details & Delivery Address</div>
+      <div id="confirmedOrderAddress" style="font-size: 12px; color: #d1d5db; margin-bottom: 10px;">📍 </div>
+      <div id="confirmedOrderItems"></div>
+      <div style="display: flex; justify-content: space-between; border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 8px; margin-top: 8px; font-size: 14px; font-weight: 700;">
+        <span style="color: #d1d5db;">Total Amount:</span>
+        <span id="confirmedOrderTotal" style="color: var(--gold-crayola, #e4c590);">Rs. 0.00</span>
+      </div>
+    </div>
+
+    <!-- Live Stage Testing / Simulation Bar -->
+    <div style="background: rgba(228, 197, 144, 0.08); border: 1px dashed rgba(228, 197, 144, 0.35); border-radius: 6px; padding: 10px 14px; margin-bottom: 16px;">
+      <div style="font-size: 11px; font-weight: 700; color: var(--gold-crayola, #e4c590); text-transform: uppercase; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+        <ion-icon name="radio-button-on-outline"></ion-icon>
+        <span>Change / Test Live Order Stage:</span>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="stage-btn" onclick="window.grilliApp.changeOrderStatus('Kitchen Preparing')">🔥 Kitchen Preparing</button>
+        <button type="button" class="stage-btn active-onway" onclick="window.grilliApp.changeOrderStatus('Out for Delivery')">🛵 On The Way</button>
+        <button type="button" class="stage-btn" onclick="window.grilliApp.changeOrderStatus('Delivered')">✅ Delivered</button>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 12px; margin-top: 15px;">
+      <button type="button" class="cancel-order-btn" id="cancelRecentOrderBtn" style="flex: 1; padding: 12px;">Cancel Order</button>
+      <button type="button" class="auth-btn-submit" id="viewMyOrdersFromSuccess" style="margin-top: 0; flex: 1.5;">View My Orders</button>
+    </div>
+  </div>
+
+  <!-- 
+    - #ORDERS HISTORY MODAL
+  -->
+  <div class="custom-modal" id="ordersHistoryModal">
+    <div class="modal-header">
+      <h3 class="modal-title">My Food Orders</h3>
+      <button class="modal-close-btn" id="ordersHistoryClose">&times;</button>
+    </div>
+    <div class="orders-history-list" id="ordersHistoryList"></div>
+  </div>
+
+  <!-- 
+    - #INCOMING AUTOMATED CONFIRMATION CALL MODAL
+  -->
+  <div class="incoming-call-modal" id="incomingCallModal">
+    <div class="call-avatar-pulse">
+      <ion-icon name="call"></ion-icon>
+    </div>
+    <div class="call-caller-name">Grilli Restaurant</div>
+    <div class="call-caller-sub">📞 +91 98765 43210</div>
+    <div class="call-status-timer" id="callStatusTimer">Incoming Confirmation Call...</div>
+
+    <!-- Call Controls (Accept / Decline) -->
+    <div class="call-actions-row" id="callIncomingControls">
+      <button type="button" class="call-btn decline" id="declineCallBtn" title="Decline Call">
+        <ion-icon name="call" style="transform: rotate(135deg);"></ion-icon>
+      </button>
+      <button type="button" class="call-btn accept" id="acceptCallBtn" title="Answer Call">
+        <ion-icon name="call"></ion-icon>
+      </button>
+    </div>
+
+    <!-- Active Call Controls (End Call) -->
+    <div class="call-actions-row" id="callActiveControls" style="display: none;">
+      <button type="button" class="call-btn end" id="endCallBtn" title="End Call">
+        <ion-icon name="call" style="transform: rotate(135deg);"></ion-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- 
+    - #EMAIL RECEIPT PREVIEW MODAL
+  -->
+  <div class="custom-modal" id="emailPreviewModal" style="max-width: 650px;">
+    <div class="modal-header">
+      <h3 class="modal-title">Official Email Confirmation</h3>
+      <button class="modal-close-btn" id="emailPreviewClose">&times;</button>
+    </div>
+    <div style="font-size: 12px; color: #9ca3af; margin-bottom: 12px;">
+      This is the exact HTML receipt dispatched to your registered email address.
+    </div>
+    <iframe id="emailPreviewFrame" class="email-preview-frame"></iframe>
+  </div>
+
+  <!-- End of #restaurantApp -->
+  </div>
+
+  <!-- 
     - custom js link
   -->
   <script src="./assets/js/script.js"></script>
+  <script src="./assets/js/app.js"></script>
 
   <!-- 
     - ionicon link

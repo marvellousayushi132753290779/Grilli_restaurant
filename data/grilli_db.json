@@ -1,0 +1,529 @@
+{
+  "users": [
+    {
+      "id": "user-demo-1",
+      "name": "Demo Customer",
+      "email": "demo@grilli.com",
+      "phone": "+91 98765 43210",
+      "address": "45 Connaught Place, New Delhi, India",
+      "password": "$2b$10$xKDlybx12RbNvDReFmI75eHYjG5bCD3VOyUlX5QAeJcc2wxP2gSVy",
+      "createdAt": "2026-11-30T13:26:15.826Z"
+    },
+    {
+      "id": "user-1796045478884-v7hsop",
+      "name": "Priya Sharma",
+      "email": "testuser_1796045478284@example.com",
+      "phone": "+91 91234 56789",
+      "address": "Tower 3, Sector 62, Noida",
+      "password": "$2b$10$lDkDvvdnRRxNZHhd4leOcupZEs7HJ13PrcS3tmzguiPNrqTedF4n6",
+      "createdAt": "2026-11-30T13:31:18.884Z"
+    },
+    {
+      "id": "user-1796045506241-cj8ioy",
+      "name": "Priya Sharma",
+      "email": "testuser_1796045505737@example.com",
+      "phone": "+91 91234 56789",
+      "address": "Tower 3, Sector 62, Noida",
+      "password": "$2b$10$V1vt.AKbLT09HWGVhmLgbeHjaTN6YjcPq5XJs1ZS/tzr9jYhBNLgq",
+      "createdAt": "2026-11-30T13:31:46.241Z"
+    },
+    {
+      "id": "user-1796045545883-3f8k70",
+      "name": "Priya Sharma",
+      "email": "testuser_1796045545764@example.com",
+      "phone": "+91 91234 56789",
+      "address": "Tower 3, Sector 62, Noida",
+      "password": "$2b$10$M3Yq3ujks2Zr4ue4XGeqnO1Luc41VoGwtU0Fau/94IGASDxYQkWxa",
+      "createdAt": "2026-11-30T13:32:25.883Z"
+    },
+    {
+      "id": "user-1796046014513-rjiqyf",
+      "name": "sanya",
+      "email": "raniayu123753@gmail.com",
+      "phone": "9263593043",
+      "address": "Baba Banda Singh Bahadur Engineering College, Fatehgarh Sahib, Punjab",
+      "password": "$2b$10$os8FOrnmu6sNX0iMm0vLG..lAsZOVmbEXKwqfTWrdY3XHbbKR.MuS",
+      "createdAt": "2026-11-30T13:40:14.513Z"
+    }
+  ],
+  "menu": [
+    {
+      "id": "item-1",
+      "name": "Hakka Noodles",
+      "price": 220,
+      "category": "Noodles",
+      "badge": "Popular",
+      "description": "Wok-tossed noodles with fresh veggies and authentic Chinese sauces.",
+      "image": "./assets/images/OIP (1).jpg",
+      "rating": 4.8,
+      "isVeg": true
+    },
+    {
+      "id": "item-2",
+      "name": "Schezwan Fried Rice",
+      "price": 250,
+      "category": "Rice",
+      "badge": null,
+      "description": "Spicy fried rice packed with exotic vegetables and Schezwan sauce.",
+      "image": "./assets/images/OIP (3).jpg",
+      "rating": 4.7,
+      "isVeg": true
+    },
+    {
+      "id": "item-3",
+      "name": "Veg Manchurian",
+      "price": 280,
+      "category": "Main Course",
+      "badge": "Chef's Special",
+      "description": "Crispy fried vegetable balls tossed in a spicy, tangy Chinese gravy.",
+      "image": "./assets/images/OIP (2).jpg",
+      "rating": 4.9,
+      "isVeg": true
+    },
+    {
+      "id": "item-4",
+      "name": "Spring Rolls",
+      "price": 180,
+      "category": "Starters",
+      "badge": null,
+      "description": "Crispy rolls filled with seasoned veggies, served with chili sauce.",
+      "image": "./assets/images/OIP (4).jpg",
+      "rating": 4.6,
+      "isVeg": true
+    },
+    {
+      "id": "item-5",
+      "name": "Sweet Corn Soup",
+      "price": 150,
+      "category": "Soups",
+      "badge": null,
+      "description": "A comforting soup with sweet corn and fresh vegetables.",
+      "image": "./assets/images/OIP (5).jpg",
+      "rating": 4.5,
+      "isVeg": true
+    },
+    {
+      "id": "item-6",
+      "name": "Chilli Paneer",
+      "price": 300,
+      "category": "Starters",
+      "badge": "Bestseller",
+      "description": "Paneer cubes stir-fried with capsicum, onion and Chinese chili sauces.",
+      "image": "./assets/images/OIP (6).jpg",
+      "rating": 4.9,
+      "isVeg": true
+    },
+    {
+      "id": "item-7",
+      "name": "Crispy Fried Wontons",
+      "price": 210,
+      "category": "Starters",
+      "badge": "New",
+      "description": "Golden fried dumplings filled with seasoned vegetables, served with sweet garlic dip.",
+      "image": "./assets/images/OIP (7).jpg",
+      "rating": 4.6,
+      "isVeg": true
+    },
+    {
+      "id": "item-8",
+      "name": "Chilli Garlic Noodles",
+      "price": 240,
+      "category": "Noodles",
+      "badge": "Spicy",
+      "description": "Spicy noodles infused with burnt garlic, scallions, and fiery red chili paste.",
+      "image": "./assets/images/OIP (8).jpg",
+      "rating": 4.8,
+      "isVeg": true
+    },
+    {
+      "id": "item-9",
+      "name": "Chinese Sizzler Platter",
+      "price": 380,
+      "category": "Special",
+      "badge": "Chef's Special",
+      "description": "Smoking hot platter of noodles, stir-fried crispy veggies, and garlic sauce.",
+      "image": "./assets/images/download.webp",
+      "rating": 5,
+      "isVeg": true
+    },
+    {
+      "id": "item-10",
+      "name": "Refreshing Dragon Mocktail",
+      "price": 160,
+      "category": "Beverages",
+      "badge": "Cooler",
+      "description": "Refreshing dragonfruit and mint blend with lime, fizz, and cooling herbs.",
+      "image": "./assets/images/service-3.jpg",
+      "rating": 4.7,
+      "isVeg": true
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-68815726",
+      "userId": "user-demo-1",
+      "customerName": "Demo Customer",
+      "customerEmail": "demo@grilli.com",
+      "customerPhone": "+91 98765 43210",
+      "deliveryAddress": "45 Connaught Place, New Delhi, India",
+      "items": [
+        {
+          "id": "item-9",
+          "name": "Chinese Sizzler Platter",
+          "price": 380,
+          "quantity": 1,
+          "image": "./assets/images/download.webp",
+          "itemTotal": 380
+        }
+      ],
+      "subtotal": 380,
+      "tax": 19,
+      "deliveryFee": 40,
+      "totalAmount": 439,
+      "paymentMethod": "UPI / QR Code",
+      "paymentStatus": "Pending on Delivery",
+      "orderStatus": "Confirmed",
+      "specialInstructions": "",
+      "createdAt": "2026-11-30T14:41:28.158Z",
+      "estimatedDeliveryMinutes": 35
+    },
+    {
+      "id": "ORD-08227640",
+      "userId": "user-1796046014513-rjiqyf",
+      "customerName": "sanya",
+      "customerEmail": "raniayu123753@gmail.com",
+      "customerPhone": "9263593043",
+      "deliveryAddress": "Baba Banda Singh Bahadur Engineering College, Fatehgarh Sahib, Punjab",
+      "items": [
+        {
+          "id": "item-9",
+          "name": "Chinese Sizzler Platter",
+          "price": 380,
+          "quantity": 1,
+          "image": "./assets/images/download.webp",
+          "itemTotal": 380
+        }
+      ],
+      "subtotal": 380,
+      "tax": 19,
+      "deliveryFee": 40,
+      "totalAmount": 439,
+      "paymentMethod": "UPI / QR Code",
+      "paymentStatus": "Pending on Delivery",
+      "orderStatus": "Cancelled",
+      "specialInstructions": "",
+      "createdAt": "2026-11-30T13:58:02.276Z",
+      "estimatedDeliveryMinutes": 35,
+      "cancelledAt": "2026-11-30T13:58:13.873Z"
+    },
+    {
+      "id": "ORD-75662888",
+      "userId": "user-1796046014513-rjiqyf",
+      "customerName": "sanya",
+      "customerEmail": "raniayu123753@gmail.com",
+      "customerPhone": "9263593043",
+      "deliveryAddress": "Baba Banda Singh Bahadur Engineering College, Fatehgarh Sahib, Punjab",
+      "items": [
+        {
+          "id": "item-10",
+          "name": "Refreshing Dragon Mocktail",
+          "price": 160,
+          "quantity": 1,
+          "image": "./assets/images/service-3.jpg",
+          "itemTotal": 160
+        },
+        {
+          "id": "item-9",
+          "name": "Chinese Sizzler Platter",
+          "price": 380,
+          "quantity": 1,
+          "image": "./assets/images/download.webp",
+          "itemTotal": 380
+        }
+      ],
+      "subtotal": 540,
+      "tax": 27,
+      "deliveryFee": 0,
+      "totalAmount": 567,
+      "paymentMethod": "UPI / QR Code",
+      "paymentStatus": "Pending on Delivery",
+      "orderStatus": "Confirmed",
+      "specialInstructions": "",
+      "createdAt": "2026-11-30T13:52:36.628Z",
+      "estimatedDeliveryMinutes": 35
+    },
+    {
+      "id": "ORD-20254983",
+      "userId": "user-1796046014513-rjiqyf",
+      "customerName": "sanya",
+      "customerEmail": "raniayu123753@gmail.com",
+      "customerPhone": "9263593043",
+      "deliveryAddress": "Baba Banda Singh Bahadur Engineering College, Fatehgarh Sahib, Punjab",
+      "items": [
+        {
+          "id": "item-2",
+          "name": "Schezwan Fried Rice",
+          "price": 250,
+          "quantity": 1,
+          "image": "./assets/images/OIP (3).jpg",
+          "itemTotal": 250
+        },
+        {
+          "id": "item-3",
+          "name": "Veg Manchurian",
+          "price": 280,
+          "quantity": 1,
+          "image": "./assets/images/OIP (2).jpg",
+          "itemTotal": 280
+        },
+        {
+          "id": "item-6",
+          "name": "Chilli Paneer",
+          "price": 300,
+          "quantity": 1,
+          "image": "./assets/images/OIP (6).jpg",
+          "itemTotal": 300
+        },
+        {
+          "id": "item-5",
+          "name": "Sweet Corn Soup",
+          "price": 150,
+          "quantity": 1,
+          "image": "./assets/images/OIP (5).jpg",
+          "itemTotal": 150
+        }
+      ],
+      "subtotal": 980,
+      "tax": 49,
+      "deliveryFee": 0,
+      "totalAmount": 1029,
+      "paymentMethod": "UPI / QR Code",
+      "paymentStatus": "Pending on Delivery",
+      "orderStatus": "Confirmed",
+      "specialInstructions": "",
+      "createdAt": "2026-11-30T13:43:22.549Z",
+      "estimatedDeliveryMinutes": 35
+    },
+    {
+      "id": "ORD-03782870",
+      "userId": "user-1796046014513-rjiqyf",
+      "customerName": "sanya",
+      "customerEmail": "raniayu123753@gmail.com",
+      "customerPhone": "9263593043",
+      "deliveryAddress": "Baba Banda Singh Bahadur Engineering College, Fatehgarh Sahib, Punjab",
+      "items": [
+        {
+          "id": "item-4",
+          "name": "Spring Rolls",
+          "price": 180,
+          "quantity": 1,
+          "image": "./assets/images/OIP (4).jpg",
+          "itemTotal": 180
+        },
+        {
+          "id": "item-6",
+          "name": "Chilli Paneer",
+          "price": 300,
+          "quantity": 1,
+          "image": "./assets/images/OIP (6).jpg",
+          "itemTotal": 300
+        }
+      ],
+      "subtotal": 480,
+      "tax": 24,
+      "deliveryFee": 40,
+      "totalAmount": 544,
+      "paymentMethod": "Cash on Delivery",
+      "paymentStatus": "Pending on Delivery",
+      "orderStatus": "Confirmed",
+      "specialInstructions": "",
+      "createdAt": "2026-11-30T13:40:37.828Z",
+      "estimatedDeliveryMinutes": 35
+    },
+    {
+      "id": "ORD-54598894",
+      "userId": "user-1796045545883-3f8k70",
+      "customerName": "Priya Sharma",
+      "customerEmail": "testuser_1796045545764@example.com",
+      "customerPhone": "+91 91234 56789",
+      "deliveryAddress": "Tower 3, Sector 62, Noida",
+      "items": [
+        {
+          "id": "item-1",
+          "name": "Hakka Noodles",
+          "price": 220,
+          "quantity": 2,
+          "image": "./assets/images/OIP (1).jpg",
+          "itemTotal": 440
+        },
+        {
+          "id": "item-4",
+          "name": "Spring Rolls",
+          "price": 180,
+          "quantity": 1,
+          "image": "./assets/images/OIP (4).jpg",
+          "itemTotal": 180
+        }
+      ],
+      "subtotal": 620,
+      "tax": 31,
+      "deliveryFee": 0,
+      "totalAmount": 651,
+      "paymentMethod": "Cash on Delivery",
+      "paymentStatus": "Pending on Delivery",
+      "orderStatus": "Confirmed",
+      "specialInstructions": "Please include extra green chili sauce.",
+      "createdAt": "2026-11-30T13:32:25.988Z",
+      "estimatedDeliveryMinutes": 35
+    },
+    {
+      "id": "ORD-50670898",
+      "userId": "user-1796045506241-cj8ioy",
+      "customerName": "Priya Sharma",
+      "customerEmail": "testuser_1796045505737@example.com",
+      "customerPhone": "+91 91234 56789",
+      "deliveryAddress": "Tower 3, Sector 62, Noida",
+      "items": [
+        {
+          "id": "item-1",
+          "name": "Hakka Noodles",
+          "price": 220,
+          "quantity": 2,
+          "image": "./assets/images/OIP (1).jpg",
+          "itemTotal": 440
+        },
+        {
+          "id": "item-4",
+          "name": "Spring Rolls",
+          "price": 180,
+          "quantity": 1,
+          "image": "./assets/images/OIP (4).jpg",
+          "itemTotal": 180
+        }
+      ],
+      "subtotal": 620,
+      "tax": 31,
+      "deliveryFee": 0,
+      "totalAmount": 651,
+      "paymentMethod": "Cash on Delivery",
+      "paymentStatus": "Pending on Delivery",
+      "orderStatus": "Confirmed",
+      "specialInstructions": "Please include extra green chili sauce.",
+      "createdAt": "2026-11-30T13:31:46.708Z",
+      "estimatedDeliveryMinutes": 35
+    },
+    {
+      "id": "ORD-47938156",
+      "userId": "user-1796045478884-v7hsop",
+      "customerName": "Priya Sharma",
+      "customerEmail": "testuser_1796045478284@example.com",
+      "customerPhone": "+91 91234 56789",
+      "deliveryAddress": "Tower 3, Sector 62, Noida",
+      "items": [
+        {
+          "id": "item-1",
+          "name": "Hakka Noodles",
+          "price": 220,
+          "quantity": 2,
+          "image": "./assets/images/OIP (1).jpg",
+          "itemTotal": 440
+        },
+        {
+          "id": "item-4",
+          "name": "Spring Rolls",
+          "price": 180,
+          "quantity": 1,
+          "image": "./assets/images/OIP (4).jpg",
+          "itemTotal": 180
+        }
+      ],
+      "subtotal": 620,
+      "tax": 31,
+      "deliveryFee": 0,
+      "totalAmount": 651,
+      "paymentMethod": "Cash on Delivery",
+      "paymentStatus": "Pending on Delivery",
+      "orderStatus": "Confirmed",
+      "specialInstructions": "Please include extra green chili sauce.",
+      "createdAt": "2026-11-30T13:31:19.381Z",
+      "estimatedDeliveryMinutes": 35
+    },
+    {
+      "id": "ORD-19052388",
+      "userId": "user-demo-1",
+      "customerName": "Demo Customer",
+      "customerEmail": "demo@grilli.com",
+      "customerPhone": "+91 98765 43210",
+      "deliveryAddress": "45 Connaught Place, New Delhi, India",
+      "items": [
+        {
+          "id": "item-1",
+          "name": "Hakka Noodles",
+          "price": 220,
+          "quantity": 2,
+          "itemTotal": 440
+        }
+      ],
+      "subtotal": 440,
+      "tax": 22,
+      "deliveryFee": 40,
+      "totalAmount": 502,
+      "paymentMethod": "Cash on Delivery",
+      "paymentStatus": "Pending",
+      "orderStatus": "Confirmed",
+      "specialInstructions": "",
+      "createdAt": "2026-11-30T13:26:30.523Z",
+      "estimatedDeliveryMinutes": 35
+    }
+  ],
+  "reservations": [
+    {
+      "id": "RES-102718",
+      "userId": "user-1796046014513-rjiqyf",
+      "name": "Ayushi",
+      "phone": "9263593043",
+      "personCount": "2-person",
+      "reservationDate": "2026-12-01",
+      "timeSlot": "01:00pm",
+      "message": "",
+      "status": "Confirmed",
+      "createdAt": "2026-11-30T13:41:42.718Z"
+    },
+    {
+      "id": "RES-545999",
+      "userId": null,
+      "name": "Priya Sharma",
+      "phone": "+91 91234 56789",
+      "personCount": "4 Person",
+      "reservationDate": "2026-12-05",
+      "timeSlot": "08:00 pm",
+      "message": "Corner table by the window please",
+      "status": "Confirmed",
+      "createdAt": "2026-11-30T13:32:25.999Z"
+    },
+    {
+      "id": "RES-506758",
+      "userId": null,
+      "name": "Priya Sharma",
+      "phone": "+91 91234 56789",
+      "personCount": "4 Person",
+      "reservationDate": "2026-12-05",
+      "timeSlot": "08:00 pm",
+      "message": "Corner table by the window please",
+      "status": "Confirmed",
+      "createdAt": "2026-11-30T13:31:46.758Z"
+    },
+    {
+      "id": "RES-479428",
+      "userId": null,
+      "name": "Priya Sharma",
+      "phone": "+91 91234 56789",
+      "personCount": "4 Person",
+      "reservationDate": "2026-12-05",
+      "timeSlot": "08:00 pm",
+      "message": "Corner table by the window please",
+      "status": "Confirmed",
+      "createdAt": "2026-11-30T13:31:19.428Z"
+    }
+  ]
+}
